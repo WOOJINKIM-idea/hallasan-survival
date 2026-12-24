@@ -66,7 +66,7 @@ body{touch-action:pan-y}#arena,#hud{touch-action:none}
 #logo em{margin:0}.fieldLeft{padding:8px 0}
 #rack{position:relative;width:min(100%,505px);height:clamp(280px,42vh,435px);margin:24px auto 10px;display:grid;place-items:center;isolation:isolate}
 .plinth{position:absolute;bottom:5%;width:61%;height:17%;border:3px solid white;background:radial-gradient(ellipse,#219ddd 0%,#a8f4fc 50%,#edffff 55%,#4cc5ef 67%);box-shadow:0 6px #328ad9,0 10px 0 #1a588d,0 18px 22px #002c6d63;border-radius:50%;z-index:-1}
-#figure{height:78%;width:60%;margin:0}#figure svg{transform:scale(1.05)}
+#figure{position:absolute;inset:7% 20%;height:86%;width:60%;margin:0;min-height:0}#figure svg{display:block;transform:scale(1.04)}
 #gearSlots{position:absolute;inset:0;pointer-events:none}
 .rackItem{position:absolute;pointer-events:auto;width:clamp(78px,8vw,92px);padding:3px 5px 6px;border:3px solid white;border-radius:21px;font-size:14px;font-weight:900;box-shadow:0 5px #3482b2,0 11px 15px #062e6644}
 .rackItem:nth-child(odd){left:0}.rackItem:nth-child(even){right:0}.rackItem:nth-child(-n+2){top:11%}.rackItem:nth-child(n+3){bottom:10%}
@@ -150,7 +150,7 @@ body{touch-action:pan-y}#arena,#hud{touch-action:none}
 .hangar{padding-top:14px}
 }
 @media(max-width:800px){
-#activeName{font-size:12px;margin:2px auto;padding:4px 9px}
+#activeName{font-size:12px;margin:2px 5px 2px 0;padding:5px 9px;display:inline-block;vertical-align:middle}#best{vertical-align:middle;margin:0;padding:5px 9px}#rack{margin-bottom:3px}#targetBox{padding-top:10px}
 #heroes img,#heroes .sprite{width:45px}
 #heroes b,#heroes small,#actorInfo small{font-size:11px}
 #actorInfo{font-size:13px;padding-top:8px}#actorInfo button{font-size:12px}
@@ -177,7 +177,7 @@ body{touch-action:pan-y}#arena,#hud{touch-action:none}
 #chapters button{color:#48668c;border-radius:12px;background:#dfedf8;padding:9px 2px;font-size:14px;font-weight:850}
 #chapters button[aria-pressed=true]{background:#103d79;color:#fff;box-shadow:0 2px 0 #09295a}
 #stages button{min-height:36px}#stages sup{font-size:11px;right:3px}
-#journey,#gear{min-width:0}#app{height:100dvh}@media(max-width:460px){.shelf{flex-wrap:wrap}.tools{margin-left:auto}.tools button,.tools label{padding:8px 7px}.badgeLogo{padding:7px;white-space:nowrap}.badgeLogo svg{display:none}.tools label{max-width:74px}}#home{padding-bottom:max(14px,env(safe-area-inset-bottom))}
+#journey,#gear{min-width:0}#app{height:100dvh}@media(max-width:500px) and (max-height:780px){#home .camp{padding-top:3px;padding-bottom:0;gap:4px}#home .fieldLeft{padding-top:1px}#home #logo{font-size:29px}#home #rack{height:142px}#home #heroes img,#home #heroes .sprite{width:38px}#home #heroes button{padding:3px 0}#home #actorInfo{padding-top:5px}#home .launchBox{padding-top:7px}#home .tabsNav{margin-bottom:6px}}@media(max-width:460px){.shelf{flex-wrap:wrap}.tools{margin-left:auto}.tools button,.tools label{padding:8px 7px}.badgeLogo{padding:7px;white-space:nowrap}.badgeLogo svg{display:none}.tools label{max-width:74px}}#home{padding-bottom:max(14px,env(safe-area-inset-bottom))}
 #hud .bottom{bottom:max(18px,calc(env(safe-area-inset-bottom) + 9px));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right))}
 #hud button{touch-action:none}#skills{pointer-events:auto;touch-action:none}
 @media(max-width:800px){
@@ -193,7 +193,7 @@ body{touch-action:pan-y}#arena,#hud{touch-action:none}
  #cards{gap:7px}#cards button{min-height:76px}
 }
 @media(max-height:480px){#cards button{padding:5px}#cards i{font-size:21px;margin:2px}#cards b{font-size:15px}#cards em{font-size:11px}#cards small{margin-top:2px}#choices h2{margin:0}#reroll{margin:6px}#quota{margin:2px}}
-@media(max-width:355px){#chapters button{font-size:12px}#heroes b{font-size:10px}.targetHead img{width:58px;height:58px}#stages button{font-size:12px}#skills{gap:4px}#slots div{gap:2px}}
+@media(max-width:355px){#activeName,#best{font-size:11px;padding:4px 6px}#chapters button{font-size:12px}#heroes b{font-size:10px}.targetHead img{width:58px;height:58px}#stages button{font-size:12px}#skills{gap:4px}#slots div{gap:2px}}
 #threat{font-size:11px;display:flex;justify-content:center;align-items:center;gap:3px;margin:3px auto 0;color:#fff}#threat i{display:block;border-radius:4px;width:7px;height:7px}#phase{white-space:nowrap}#lootHud svg{flex:none} @media(max-width:460px){#threat{gap:2px;font-size:10px}#threat i{width:5px;height:5px}#center small{font-size:10px}} </style></head><body><main id="app">
 <canvas id="arena" aria-label="한라산 들판 전투"></canvas>
 <section id="hud" hidden>
