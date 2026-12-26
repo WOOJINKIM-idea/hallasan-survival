@@ -374,7 +374,17 @@ body{touch-action:pan-y}#arena,#hud{touch-action:none}
 .rankSteps{display:flex;gap:7px;padding:3px;margin-bottom:8px}
 .rankSteps button{font-size:14px;border-radius:12px;padding:9px 2px;flex:1}
 .rankSteps button[aria-pressed=true]{outline:2px solid #076ce0;outline-offset:1px}
-.rankSteps small{display:block;font-size:11px;margin-top:3px}
+.rankSteps small{display:flex;align-items:center;justify-content:center;gap:2px;font-size:11px;margin-top:3px}
+.rankSteps svg{width:12px;height:13px}
+@media(max-width:370px){#gear #openChest{gap:4px;font-size:12px;padding:4px 6px}#gear #openChest small{font-size:11px}#gear .rankSteps small{font-size:10px}}
+.materials{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+.material{display:grid;grid-template-columns:1fr auto;gap:3px 2px;text-align:left;align-items:center;background:#fff;border:1px solid #d1e4f4;border-radius:12px;padding:7px 9px;font-size:12px;color:#305375;font-variant-numeric:tabular-nums}
+.material span{display:flex;align-items:center;gap:3px;grid-column:1/-1}
+.material svg{width:14px;height:15px}
+.material b{font-size:14px;color:#14375c}
+.material small{font-size:11px;color:#087761}
+.material.missing small{color:#a54314}
+@media(max-width:365px){.material{padding:6px}.material b{font-size:12px}.material small{font-size:10px}}
 #gear .rule{margin-top:4px;font-size:14px}#gear .forgeCombo{font-size:13px;background:white;border-radius:12px;padding:9px 6px;margin:8px 0 0}
 #gear .equip{margin:12px 0 0;font-size:15px;height:46px}
 #forgeNotice{font-size:13px;text-align:center;color:#08694d}#forgeNotice:not(:empty){padding:9px 1px}
@@ -466,7 +476,7 @@ body{touch-action:pan-y}#arena,#hud{touch-action:none}
   <aside class="inspector">
    <div id="itemDetail"></div>
    <div id="forgeNotice" role="status"></div>
-   <button id="openChest" aria-haspopup="dialog"><span id="chestMini"></span>부품 상자<small id="freeLabel"></small>›</button>
+   <button id="openChest" aria-haspopup="dialog"><span id="chestMini"></span>부품 상자 · 제주석 +1<small id="freeLabel"></small>›</button>
    <div id="supplies"></div>
    <div id="gearHelp"></div>
   </aside>
@@ -531,8 +541,8 @@ body{touch-action:pan-y}#arena,#hud{touch-action:none}
 <p>로비 왼쪽 위 ▶ 버튼으로 능선 탐험을 다시 볼 수 있어. 3-5를 깨면 이 수첩에서 엔딩도 열려.</p>
 <p>음악 · Menu Music — wipics / Chiptune Battle Music — pmiller (OpenGameArt, CC0)</p>
 <h3>제주 원정 · 3챕터 15스테이지</h3><p>드래그로 이동하고 화면 아래 버튼으로 대시를 써. 버튼 위치는 여기서도, 전투 중 일시정지 화면에서도 바꿀 수 있어. 키보드는 방향키나 WASD로 이동, Space로 대시해. 대시는 시작부터 쓸 수 있고 재사용까지 30초가 걸려. 거센 파도가 다가오면 초록 틈으로 이동하거나 대시의 짧은 무적 시간으로 통과해.</p><p>각 챕터의 1~4스테이지는 15분, 마지막 45초에 보스가 나타나. 1-5, 2-5, 3-5는 20분, 마지막 90초에 특별 보스가 등장해. 보스를 쓰러뜨리고 끝까지 살아남으면 다음 길이 열려. 보스 격파 후 골드 2배!</p>
-<h3>원정 보상</h3><p>첫 클리어에만 스테이지별 골드·제주석·부품을 지급해. 이미 완료한 지역은 다시 깨면 1,000골드를 받아. 전투 중 처치 골드는 별도야. 정예는 처치 골드와 경험치를 주고 제주석은 최초 클리어로 모아.</p>
-<h3>공격 신호와 방어구</h3><p>분홍 돌진은 옆으로 피하고 보라색 원거리 탄환은 틈으로 피해. 독버섯의 초록 웅덩이는 3.2초 동안 남아. 불도깨비는 이동 방향으로 불길을 터뜨리고 먹구름은 보라색 원에 번개를 떨어뜨려. 번개복어는 노란 전기탄을 사방에 쏴. 포위 공격은 두 차례 몰려와. 녹색 화살표를 따라 빠져나가.</p><h3>첫 접속 선물 · 한 번만 지급</h3><p>원정 준비에서 무기 뽑기권 1장을 받아. 무기 4종 중 하나가 각 25% 확률로 나와. 일반 83%, 희귀 15%, 전설 2%야. 희귀는 무기 피해 +12%, 전설은 +25%야. 중복은 높은 등급을 남기고 무기 부품 10개로 바뀌어.</p><h3>공방 장비 · 부품 상자</h3><p>12시간마다 무료 1회 또는 3,000골드로 열어. 같은 종류 4회면 부품 40개로 일반 장비 1개를 만들어. 공방 무기·방어구·신발·장신구는 일반 → 희귀 → 전설 순으로 각각 부품 40 / 80 / 120개를 써. 등급을 올려도 이전 등급을 장착할 수 있어. 신발은 방어구 부품을 써. 왼쪽 기본 무기 열은 샘물포 → 속사 노즐 → 산호 분사기 → 백록 물대포 순서야. 샘물포와 속사 노즐은 처음부터 보유해. 특화 방어구는 해당 피해를 등급에 따라 18% / 30% / 45% 줄여. 백록 깃옷은 모든 피해를 6% / 11% / 16% 줄여. 장착한 무기에 따라 레벨업 카드와 첫 번째 진화 조합이 바뀌어.</p><h3>기존 장비 제작 조건</h3><p>희귀 장비는 4,000골드, 제주석 8개와 지정 스테이지 클리어 기록이 필요해. 전설 장비는 같은 부위의 희귀 장비를 보유하고, 추가 도전을 마친 뒤 12,500골드와 제주석 20개로 제작할 수 있어. 제작에 쓴 골드와 제주석은 차감되고 희귀 장비는 남아.</p>
+<h3>원정 보상</h3><p>첫 클리어에만 스테이지별 골드·제주석·부품을 지급해. 이미 완료한 지역은 다시 깨면 1,000골드를 받아. 전투 중 처치 골드는 별도야. 정예는 처치 골드와 경험치를 주고 제주석은 첫 클리어와 부품 상자에서 모아.</p>
+<h3>공격 신호와 방어구</h3><p>분홍 돌진은 옆으로 피하고 보라색 원거리 탄환은 틈으로 피해. 독버섯의 초록 웅덩이는 3.2초 동안 남아. 불도깨비는 이동 방향으로 불길을 터뜨리고 먹구름은 보라색 원에 번개를 떨어뜨려. 번개복어는 노란 전기탄을 사방에 쏴. 포위 공격은 두 차례 몰려와. 녹색 화살표를 따라 빠져나가.</p><h3>첫 접속 선물 · 한 번만 지급</h3><p>원정 준비에서 무기 뽑기권 1장을 받아. 무기 4종 중 하나가 각 25% 확률로 나와. 일반 83%, 희귀 15%, 전설 2%야. 희귀는 무기 피해 +12%, 전설은 +25%야. 중복은 높은 등급을 남기고 무기 부품 10개로 바뀌어.</p><h3>공방 장비 · 부품 상자</h3><p>12시간마다 무료 1회 또는 3,000골드로 열어. 상자마다 부품과 함께 제주석 1개를 받아. 같은 종류 4회면 일반 장비 1개를 만들 수 있어. 공방 무기·방어구·신발·장신구는 두 재료를 함께 써.<br>일반 제작　부품 40개 + 제주석 4개<br>희귀 승급　부품 80개 + 제주석 8개<br>전설 승급　부품 120개 + 제주석 16개<br> 등급을 올려도 이전 등급을 장착할 수 있어. 신발은 방어구 부품을 써. 왼쪽 기본 무기 열은 샘물포 → 속사 노즐 → 산호 분사기 → 백록 물대포 순서야. 샘물포와 속사 노즐은 처음부터 보유해. 특화 방어구는 해당 피해를 등급에 따라 18% / 30% / 45% 줄여. 백록 깃옷은 모든 피해를 6% / 11% / 16% 줄여. 장착한 무기에 따라 레벨업 카드와 첫 번째 진화 조합이 바뀌어.</p><h3>기존 장비 제작 조건</h3><p>희귀 장비는 4,000골드, 제주석 8개와 지정 스테이지 클리어 기록이 필요해. 전설 장비는 같은 부위의 희귀 장비를 보유하고, 추가 도전을 마친 뒤 12,500골드와 제주석 20개로 제작할 수 있어. 제작에 쓴 골드와 제주석은 차감되고 희귀 장비는 남아.</p>
 <h3>공격 2칸 · 보조 3칸</h3><p>이번 판에 고른 스킬은 바꿀 수 없어. 짝이 맞는 공격과 보조를 모두 Lv.7까지 올리면 공격 스킬이 그 자리에서 자동 진화해. 샘물 자석과 경험치 획득량은 단독 보조야.</p><div id="recipe"></div>
 <p>장비와 최근 전투 50판은 이 브라우저에 저장돼. 온라인 순위 확인과 전투 시작 시 Unbase에 임의 식별자가 전송돼. 닉네임과 전투 결과는 직접 등록한 판만 공개돼. 공모전용 비공식 게임으로, 모든 보상은 게임 안에서만 사용할 수 있어.</p></dialog>
 <section id="pick" class="screen" hidden><div id="choices"><h2 id="up"></h2><p id="quota"></p><div id="cards"></div><button id="reroll">다시 뽑기</button></div></section>
@@ -799,7 +809,9 @@ function gearText(id,q){
  return e?e[2](e[0][q],e[1]?.[q]):gearList[id][1]
 }
 function effect(id,field=0){return worn(id)?equipmentEffects[id][field][g.ranks[part(id)]]:0}
-const rankCost=q=>40*(q+1);
+const rankCost=q=>recipeCost*(q+1),stoneCost=q=>[4,8,16][q];
+const canForge=(id,q)=>Number.isInteger(q)&&q>=0&&q<=2&&q===bestRank(id)+1&&
+ profile.parts[pool(part(id))]>=rankCost(q)&&profile.stones>=stoneCost(q);
 const bestRank=id=>own(id)?(profile.quality[id-13]||0):-1;
 const activeRank=id=>graded(id)?profile.active[part(id)]:grade(id);
 function restore(){
@@ -829,7 +841,6 @@ const worn=id=>g.kit[part(id)]===id;
 const own=id=>profile.owned.includes(id);
 function checks(id){
  const k=part(id),rare=grade(id)===1,p=profile;
- if(forged(id)){const i=pool(k);return [[pools[i]+' 부품 '+p.parts[i]+' / '+recipeCost,p.parts[i]>=recipeCost]]}
  if(!grade(id))return [];
  const count=gearList[id][2],arr=[[code(count-1)+'  클리어',p.cleared>=count]];
  if(id===1)arr.unshift(['속사 노즐 보유',own(12)]);if(rare)return arr;
@@ -841,7 +852,7 @@ function checks(id){
 }
 const cost=id=>[0,8,20,0][grade(id)];
 const price=id=>[0,4000,12500,0][grade(id)];
-const craftable=id=>profile.gold>=price(id)&&!own(id)&&profile.stones>=cost(id)&&checks(id).every(c=>c[1]);
+const craftable=id=>graded(id)?canForge(id,0):profile.gold>=price(id)&&!own(id)&&profile.stones>=cost(id)&&checks(id).every(c=>c[1]);
 function gearAction(){
  if(state!=='home')return;
  const id=selected,k=part(id),q=graded(id)?viewRank:0;
@@ -849,12 +860,11 @@ function gearAction(){
  const using=has&&profile.worn[k]===id&&(!graded(id)||activeRank(id)===q);
  if(!has){
   if(graded(id)){
-   if(!Number.isInteger(q)||q<0||q>2||q!==bestRank(id)+1||profile.parts[pool(k)]<rankCost(q))return;
-   profile.parts[pool(k)]-=rankCost(q);profile.quality[id-13]=q
+   if(!canForge(id,q))return;
+   profile.parts[pool(k)]-=rankCost(q);profile.stones-=stoneCost(q);profile.quality[id-13]=q
   }else{
    if(!craftable(id))return;
-   if(forged(id))profile.parts[pool(k)]-=recipeCost;
-   else{profile.gold-=price(id);profile.stones-=cost(id)}
+   profile.gold-=price(id);profile.stones-=cost(id)
   }
   if(!own(id))profile.owned.push(id)
  }
@@ -986,7 +996,11 @@ const gearRows=families.flatMap(group=>group.flatMap((line,col)=>Array.isArray(l
  :[0,1,2].map(q=>({id:line,q,col,row:q}))));
 const ownsTier=(id,q)=>graded(id)?bestRank(id)>=q:own(id);
 const isEquipped=(id,q)=>profile.worn[part(id)]===id&&(!graded(id)||activeRank(id)===q);
-const canBuild=(id,q)=>graded(id)?q===bestRank(id)+1&&profile.parts[pool(part(id))]>=rankCost(q):craftable(id);
+const canBuild=(id,q)=>graded(id)?canForge(id,q):craftable(id);
+function resourceTile(label,have,required){
+ const deficit=required-have;
+ return '<div class="material '+(deficit>0?'missing':'ready')+'"><span>'+label+'</span><b>'+numText(have)+' / '+required+'</b><small>'+(deficit>0?deficit+'개 부족':'✓ 충분')+'</small></div>'
+}
 function renderCatalog(){
  const p=profile,k=openPart,rows=gearRows.filter(row=>part(row.id)===k);
  const visible=rows.filter(({q})=>filterRank<0||filterRank===q);
@@ -1015,10 +1029,10 @@ function renderCatalog(){
  const desc=giftWeapon(id)?'무기 피해 '+(q?'+'+damageBoost[q]+'%':'기본'):defenses[id]?types[defenses[id]]+' 피해 −'+resistance(id,q,defenses[id])+'%':'';
  let details='<div class="itemView"><div class="jewel tier'+q+'">'+icon(id,q)+'</div><div class="details"><div class="detailTitle"><b>'+title+'</b><span>'+label+'</span></div><p>'+gearText(id,q)+'</p><strong>'+desc+'</strong></div></div>';
  if(graded(id)){
-  details+='<div class="rankSteps">'+giftNames.map((name,r)=>'<button class="tier'+r+'" data-id="'+id+'" data-rank="'+r+'" data-detail="1" aria-pressed="'+(r===q)+'">'+name+'<small>'+(isEquipped(id,r)?'장착 중':ownsTier(id,r)?'보유':rankCost(r)+'개')+'</small></button>').join('')+'</div>';
+  details+='<div class="rankSteps">'+giftNames.map((name,r)=>'<button class="tier'+r+'" data-id="'+id+'" data-rank="'+r+'" data-detail="1" aria-pressed="'+(r===q)+'">'+name+'<small>'+(isEquipped(id,r)?'장착 중':ownsTier(id,r)?'보유':'부품 '+rankCost(r)+' + '+gem+stoneCost(r))+'</small></button>').join('')+'</div>';
   if(!has){
    if(q>bestRank(id)+1)details+='<div class="rule">먼저 '+giftNames[q-1]+' 등급을 만들어 줘.</div>';
-   details+='<div class="rule '+(p.parts[pool(k)]>=costParts?'met':'')+'">'+pools[pool(k)]+' 부품 '+p.parts[pool(k)]+' / '+costParts+'</div>'
+   details+='<div class="materials">'+resourceTile(pools[pool(k)]+' 부품',p.parts[pool(k)],costParts)+resourceTile(gem+'제주석',p.stones,stoneCost(q))+'</div>'
   }
  }else if(!has)details+=checks(id).map(([s,ok])=>'<div class="rule '+(ok?'met':'')+'">'+(ok?'✓ ':'○ ')+s+'</div>').join('');
  if(k===0&&waterLine.includes(id)){
@@ -1032,7 +1046,7 @@ function renderCatalog(){
   const risk=threats[stage],info=defenses[id];
   details+='<div class="forgeCombo">'+code(stage)+' '+areas[stage][0]+' · '+(risk==='all'?'복합 공격':types[risk]+' 주의')+'<br><b>'+(info&&(info===risk||info==='all')?'대응 가능':'추천 장비 · '+gearList[recommended[stage]][0])+'</b></div>'
  }
- const action=has?(wear?'장착 해제':'장착하기'):forged(id)?'부품 '+costParts+'개로 '+(graded(id)&&q?'승급':'제작')+' 후 장착':'<span class="coin"></span>'+numText(price(id))+gem+cost(id)+'　제작 후 장착';
+ const action=has?(wear?'장착 해제':'장착하기'):forged(id)?'부품 '+costParts+' + 제주석 '+stoneCost(q)+' · '+(q?'승급':'제작')+' 후 장착':'<span class="coin"></span>'+numText(price(id))+gem+cost(id)+'　제작 후 장착';
  $('itemDetail').innerHTML=details+'<button data-equip="1" class="equip" '+(!has&&!canBuild(id,q)?'disabled':'')+'>'+action+'</button>';
  $('forgeNotice').textContent='';
  $('supplies').innerHTML=pools.map((name,i)=>'<span>'+name+' 부품 <b>'+p.parts[i]+'</b></span>').join('');
@@ -1052,7 +1066,12 @@ function remainingItems(i){
  return gearRows.filter(({id,q})=>forged(id)&&pool(part(id))===i&&!ownsTier(id,q)).sort((a,b)=>need(a)-need(b))
 }
 function need({id,q}){return graded(id)?rankCost(q):recipeCost}
-function stocked(i){return profile.parts[i]>=remainingItems(i).reduce((n,v)=>n+need(v),0)}
+function stocked(i){
+ const left=remainingItems(i);
+ if(profile.parts[i]<left.reduce((n,v)=>n+need(v),0))return false;
+ // Stones are shared across all equipment. Keep chests open when parts alone are full.
+ return profile.stones>=gearRows.reduce((n,{id,q})=>n+(ownsTier(id,q)?0:graded(id)?stoneCost(q):cost(id)),0)
+}
 function nextBuild(i){
  const left=remainingItems(i);
  return left.find(v=>v.id===selected&&v.q===(graded(selected)?viewRank:grade(selected))&&(!graded(v.id)||v.q===bestRank(v.id)+1))||left[0]
@@ -1060,22 +1079,26 @@ function nextBuild(i){
 function chestClock(){
  const sec=Math.max(0,Math.ceil((profile.freeAt-Date.now())/1000));
  const stamp=[Math.floor(sec/3600),Math.floor(sec/60)%60,sec%60].map(n=>String(n).padStart(2,'0')).join(':');
- $('gearBtn').setAttribute('data-free',!sec&&pools.some((_,i)=>!stocked(i))?'yes':'no');
- $('freeLabel').textContent=sec?'무료까지 '+stamp:'무료 1회';
+ const available=pools.some((_,i)=>!stocked(i));
+ $('gearBtn').setAttribute('data-free',!sec&&available?'yes':'no');
+ $('freeLabel').textContent=!available?'재료 충분':sec?'무료까지 '+stamp:'무료 1회';
  if(!chest.open)return;
  const done=stocked(chestPool);
  $('freeDraw').disabled=!!sec||done;$('paidDraw').disabled=profile.gold<drawPrice||done;
- $('freeTime').textContent=sec?stamp+' 후':done?'부품 충분':'12시간마다 1회';
- $('paidHint').textContent=done?'부품 충분':profile.gold<drawPrice?numText(drawPrice-profile.gold)+' 골드 부족':'부품 1회 뽑기'
+ $('freeTime').textContent=sec?stamp+' 후':done?'재료 충분':'12시간마다 1회';
+ $('paidHint').textContent=done?'재료 충분':profile.gold<drawPrice?numText(drawPrice-profile.gold)+' 골드 부족':'부품 + 제주석 1개'
 }
 function renderChest(message='',reward=false){
  const i=chestPool,bag=profile.bags[i],n=profile.parts[i],left=remainingItems(i),target=nextBuild(i),required=target?need(target):0;
  $('chestArt').innerHTML=forgeSprite(reward?(i===2?14:13):12);
  $('chestResult').textContent=message||'원하는 부품을 골라 줘';
  $('poolBtns').innerHTML=pools.map((s,k)=>'<button data-pool="'+k+'" aria-pressed="'+(k===i)+'">'+s+'<b>'+profile.parts[k]+'개</b></button>').join('');
- $('bagInfo').innerHTML='<strong>'+pools[i]+(i===1?' · 신발':'')+' 부품 · 일반 제작 40개</strong><br>같은 종류 4회에 8 · 10 · 10 · 12개가 한 번씩 나와.<br>이번 묶음에 남은 수량　'+bag.join(' / ')+'개';
- $('chestFunds').textContent='보유 '+numText(profile.gold)+' 골드　·　무료 기회는 세 종류 공용';
- $('goForge').textContent=!left.length?'모두 제작 완료 · 가방으로 ›':gearList[target.id][0]+' '+tierName(target.id,target.q)+(n>=required?' 만들기 ›':' · '+(required-n)+'개 더 필요 ›');
+ $('bagInfo').innerHTML='<strong>'+pools[i]+(i===1?' · 신발':'')+' 부품 + 제주석 1개 확정</strong><br>같은 종류 4회에 부품 40개와 제주석 4개를 받아.<br>남은 부품 뽑기　'+bag.join(' / ')+'개 · 무료 기회는 공용';
+ $('chestFunds').textContent='보유 '+numText(profile.gold)+' 골드　·　제주석 '+numText(profile.stones)+'개';
+ const missing=[];
+ if(target&&n<required)missing.push('부품 '+(required-n));
+ if(target&&profile.stones<stoneCost(target.q))missing.push('제주석 '+(stoneCost(target.q)-profile.stones));
+ $('goForge').textContent=!left.length?'이 종류는 제작 완료 · 가방으로 ›':gearList[target.id][0]+' '+tierName(target.id,target.q)+(missing.length?' · '+missing.join(' + ')+' 부족 ›':' 만들기 ›');
  chestClock()
 }
 function drawParts(free){
@@ -1084,12 +1107,12 @@ function drawParts(free){
  const bag=p.bags[i].slice(),reward=bag.splice(Math.floor(rand()*bag.length),1)[0];
  const prev=p.bags[i],oldTime=p.freeAt,oldGold=p.gold;
  if(free)p.freeAt=now+freeWait;else p.gold-=drawPrice;
- p.bags[i]=bag.length?bag:batch.slice();p.parts[i]+=reward;
+ p.bags[i]=bag.length?bag:batch.slice();p.parts[i]+=reward;p.stones++;
  if(!persist()){
-  p.bags[i]=prev;p.parts[i]-=reward;p.gold=oldGold;p.freeAt=oldTime;
+  p.bags[i]=prev;p.parts[i]-=reward;p.stones--;p.gold=oldGold;p.freeAt=oldTime;
   renderChest('저장 실패 · 뽑기 취소. 새로고침해 줘.');return false
  }
- paintLobby();renderChest(pools[i]+' 부품 +'+reward+(remainingItems(i).some(v=>canBuild(v.id,v.q))?'　·　제작 가능!':''),true);tone(890,.21);return reward
+ paintLobby();renderChest(pools[i]+' 부품 +'+reward+' · 제주석 +1',true);tone(890,.21);return reward
 }
 $('openChest').onclick=()=>{chestPool=pool(openPart);chest.showModal();renderChest();chest.scrollTop=0};
 $('chestClose').onclick=()=>chest.close();
