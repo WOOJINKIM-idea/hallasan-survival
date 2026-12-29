@@ -734,6 +734,7 @@ function clearSong(){if(bgm){bgm.pause();URL.revokeObjectURL(bgm.src);bgm=null};
 $('defaultSong').onclick=clearSong;
 document.addEventListener('visibilitychange',()=>music());window.addEventListener('pagehide',()=>{player?.pause()});
 const chapters=['곶자왈 숲','제주 해안','한라산'];
+const clock=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.max(0,Math.floor(t%60))).padStart(2,'0');
 const chapter=i=>Math.floor(i/5),code=i=>(chapter(i)+1)+'-'+(i%5+1);
 const areas=[
  ['숲길 샘터','방울 대장','물방울 사이의 틈을 찾아 빠져나가자.',0,'#9cdb73','#87c5ce'],
@@ -2309,7 +2310,6 @@ function advanceWave(u){const band=Math.min(5,1+Math.floor(u*5));if(g.danger!==b
  if(g.t>=g.limit){g.t=g.limit;return pause(g.down?'win':'time')}
  if(g.xp+1e-9>=g.goal){g.xp=Math.max(0,g.xp-g.goal);g.lv++;g.goal=Math.round(4+g.lv*3.65);offer()}
 }
-const clock=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.max(0,Math.floor(t%60))).padStart(2,'0');
 function hud(){
  $('time').textContent=clock(Math.max(0,Math.ceil(g.limit-g.t)));$('phase').textContent=g.down?'골드 ×2':g.king?(marathon(g.stage)?'특별 보스':'보스전'):code(g.stage)+' · '+areas[g.stage][0];
  $('lootHud').innerHTML='<span class="coin"></span>'+g.earned+' G <span class="period">'+lightPhase(g.t/g.limit).name+'</span>';
